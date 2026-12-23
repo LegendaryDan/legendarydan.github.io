@@ -3,7 +3,23 @@
    Cool neutral palette, single blue accent
    ======================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+/* Inter, self-hosted (variable weight 400-800) so the page loads fast in mainland China */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('fonts/inter-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('fonts/inter-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
 /* ---------- Design Tokens ---------- */
 :root {
@@ -660,4 +676,55 @@ footer a:hover {
   .container {
     padding: 0 20px;
   }
+}
+
+/* ---------- Language switch & Chinese page ---------- */
+nav .nav-links a.lang-switch {
+  color: var(--accent);
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  padding: 0 8px;
+}
+
+body.zh {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+}
+
+body.zh .about p,
+body.zh .hiring-intro,
+body.zh .hiring-contact {
+  line-height: 1.85;
+}
+
+body.zh section h2 {
+  font-size: 1.1rem;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Hiring card note & contact link ---------- */
+.hiring-card p.card-note {
+  margin-top: 10px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.hiring-contact a {
+  font-weight: 600;
+}
+
+/* ---------- Publication highlight ---------- */
+.pub-highlight {
+  margin-top: 6px;
+  padding: 4px 10px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--accent);
+  background: var(--accent-lighter);
+  border-left: 3px solid var(--accent);
+  border-radius: 2px;
+}
+
+.pub-highlight::before {
+  content: "\2605\00a0";
 }
