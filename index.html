@@ -5,11 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Jing Liu - Zhongguancun Academy</title>
   <meta name="description" content="Jing Liu's homepage. Distinguished Scientist at Zhongguancun Academy and Zhongguancun Institute of Artificial Intelligence, working on LLM post-training, agentic RL, AI4AI, and AI for Engineering.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>JL</text></svg>">
+  <meta name="theme-color" content="#1b3764">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Jing Liu">
   <meta property="og:title" content="Jing Liu - Zhongguancun Academy">
-  <meta property="og:description" content="Distinguished Scientist at Zhongguancun Academy and Zhongguancun Institute of Artificial Intelligence. Working on LLM post-training, agentic RL, AI4AI, and AI for Engineering. We are hiring.">
+  <meta property="og:description" content="Distinguished Scientist at Zhongguancun Academy and Zhongguancun Institute of Artificial Intelligence. Working on LLM post-training, agentic RL, AI4AI, and AI for Engineering.">
   <meta property="og:url" content="https://legendarydan.github.io/">
   <meta property="og:image" content="https://legendarydan.github.io/images/og-avatar.jpg">
   <meta property="og:image:width" content="600">
@@ -19,20 +23,61 @@
   <link rel="alternate" hreflang="en" href="https://legendarydan.github.io/">
   <link rel="alternate" hreflang="zh-CN" href="https://legendarydan.github.io/zh.html">
   <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Jing Liu",
+    "alternateName": "刘璟",
+    "url": "https://legendarydan.github.io/",
+    "image": "https://legendarydan.github.io/images/og-avatar.jpg",
+    "jobTitle": "Distinguished Scientist",
+    "worksFor": [
+      {
+        "@type": "Organization",
+        "name": "Zhongguancun Academy"
+      },
+      {
+        "@type": "Organization",
+        "name": "Zhongguancun Institute of Artificial Intelligence"
+      }
+    ],
+    "alumniOf": [
+      {
+        "@type": "CollegeOrUniversity",
+        "name": "Harbin Institute of Technology"
+      },
+      {
+        "@type": "CollegeOrUniversity",
+        "name": "Xidian University"
+      }
+    ],
+    "knowsAbout": [
+      "LLM post-training",
+      "Reinforcement learning for agents",
+      "AI4AI",
+      "AI for Engineering"
+    ],
+    "sameAs": [
+      "https://scholar.google.com/citations?user=_NtB74oAAAAJ",
+      "https://x.com/legendarydan"
+    ]
+  }
+  </script>
 </head>
-<body>
+<body class="home">
 
 <!-- ========== Navigation ========== -->
 <nav>
   <div class="container">
-    <span class="nav-name">Jing Liu</span>
+    <a class="nav-name" href="#">Jing Liu</a>
     <div class="nav-links">
-      <a href="#about">About</a>
-      <a href="#hiring">Join Us</a>
+      <a class="nav-secondary" href="#about">About</a>
+      <a href="#research">Research</a>
       <a href="#publications">Papers</a>
-      <a href="#experience">Experience</a>
-      <a href="#activities">Activities</a>
-      <a href="#datasets">Datasets</a>
+      <a class="nav-tertiary" href="#experience">Experience</a>
+      <a class="nav-secondary" href="#activities">Activities</a>
+      <a class="nav-secondary" href="#datasets">Datasets</a>
       <a href="zh.html" class="lang-switch" lang="zh-CN">中文</a>
     </div>
   </div>
@@ -42,11 +87,11 @@
 <header class="hero">
   <div class="container">
     <div class="hero-photo">
-      <img src="./images/head-square.png" alt="Jing Liu">
+      <img src="./images/head-square.jpg" width="150" height="150" alt="Jing Liu">
     </div>
     <div class="hero-info">
-      <h1>Jing Liu（刘璟）</h1>
-      <div class="subtitle">Distinguished Scientist, Zhongguancun Academy &amp; Zhongguancun Institute of Artificial Intelligence</div>
+      <h1>Jing Liu <span class="name-alt" lang="zh-CN">刘璟</span></h1>
+      <div class="subtitle"><span class="sub-role">Distinguished Scientist</span><span class="sub-org">Zhongguancun Academy &amp; Zhongguancun Institute of Artificial Intelligence</span></div>
       <div class="bio-short">Working on LLM post-training, reinforcement learning for agents, and AI that can do real research and engineering work.</div>
       <div class="hero-links">
         <a href="mailto:legendarydan@gmail.com"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 4l-10 8L2 4"/></svg> Email</a>
@@ -72,39 +117,48 @@
     <p>
       I am a Distinguished Scientist at Zhongguancun Academy and Zhongguancun Institute of Artificial Intelligence in Beijing. My current work focuses on post-training of large language models, including reinforcement learning for agents and building RL environments. I am also working on AI4AI (models that carry out AI research and development themselves) and AI for Engineering (agents that do real engineering work in mechanical and electronic design).
     </p>
-    <p style="margin-top:12px;">
+    <p>
       From December 2017 to October 2026, I was at <a href="https://home.baidu.com/">Baidu</a>, where I led LLM post-training for ERNIE. Earlier, I worked on dense retrieval (RocketQA), end-to-end search, machine reading comprehension (DuReader), and question answering.
     </p>
-    <p style="margin-top:12px;">
+    <p>
       Before joining Baidu, I was a researcher at <a href="https://www.msra.cn/">Microsoft Research Asia</a> (MSRA), working on information retrieval, question answering, and knowledge bases. I obtained my Ph.D. in computer science from <a href="http://en.hit.edu.cn/">Harbin Institute of Technology</a> (HIT) under the supervision of Prof. <a href="https://www.microsoft.com/en-us/research/people/hon/">Hsiao-Wuen Hon</a>, Prof. <a href="http://ir.hit.edu.cn/~tl/">Ting Liu</a>, and Dr. <a href="https://www.microsoft.com/en-us/research/people/cyl/">Chin-Yew Lin</a>.
     </p>
   </div>
 </section>
 
-<!-- ========== Hiring ========== -->
-<section class="hiring" id="hiring">
+<!-- ========== Research Directions ========== -->
+<section class="research bg-gray" id="research">
   <div class="container">
-    <h2>We Are Hiring</h2>
-    <p class="hiring-intro">
-      We are hiring researchers and engineers at Zhongguancun Academy and Zhongguancun Institute of Artificial Intelligence (Haidian, Beijing). Full-time, campus (Class of 2027), and internship positions are available. Both research-oriented and engineering-oriented candidates are welcome.
-    </p>
-    <div class="hiring-grid">
-      <div class="hiring-card">
+    <h2>Research Directions</h2>
+    <div class="research-grid">
+      <div class="research-card">
         <h3>Post-Training</h3>
-        <p>RL for agents, algorithms and training stability; SFT and synthetic data, RL environments; large-scale RL training infrastructure.</p>
+        <ul>
+          <li>RL for agents: algorithms and training stability</li>
+          <li>SFT and synthetic data</li>
+          <li>Building RL environments</li>
+          <li>Large-scale RL training infrastructure</li>
+        </ul>
       </div>
-      <div class="hiring-card">
+      <div class="research-card">
         <h3>AI4AI</h3>
-        <p>AI-native infrastructure for models to run their own experiments; data, trajectories, and verifiable environments for AI R&amp;D; training models to reproduce papers, write training code, run and analyze experiments, and debug training.</p>
+        <ul>
+          <li>AI-native infrastructure for models to run their own experiments</li>
+          <li>Data, trajectories, and verifiable environments for AI R&amp;D</li>
+          <li>Training models to reproduce papers, write training code, run and analyze experiments, and debug training</li>
+        </ul>
       </div>
-      <div class="hiring-card">
+      <div class="research-card">
         <h3>AI for Engineering</h3>
-        <p>Mechanical design and electronic design (schematics, PCB): turning engineering work into AI tasks, defining standards and building benchmarks, and training agents that use engineering software.</p>
-        <p class="card-note">Engineering backgrounds welcome; a CS degree is not required.</p>
+        <ul>
+          <li>Mechanical design and electronic design (schematics, PCB)</li>
+          <li>Turning engineering work into AI tasks; defining standards and building benchmarks</li>
+          <li>Training agents that use engineering software</li>
+        </ul>
       </div>
     </div>
-    <p class="hiring-contact">
-      Interested? Email your resume to <a href="mailto:legendarydan@gmail.com?subject=%5BApplication%5D%20Direction%20-%20Internship/Campus/Full-time%20-%20Your%20Name">legendarydan@gmail.com</a> with a brief note on your background and projects. Please use the subject line &ldquo;[Application] Direction &ndash; Internship / Campus / Full-time &ndash; Your Name&rdquo;.
+    <p class="research-contact">
+      If you are interested in these directions and would like to join us, feel free to contact me at <a href="mailto:legendarydan@gmail.com">legendarydan@gmail.com</a>.
     </p>
   </div>
 </section>
@@ -133,6 +187,13 @@
     </div>
 
     <div class="pub-item">
+      <div class="pub-title"><a href="http://aclweb.org/anthology/C18-1018">Neural Math Word Problem Solver with Reinforcement Learning</a></div>
+      <span class="pub-venue venue-conf">COLING 2018</span>
+      <div class="pub-authors">Danqing Huang, <strong>Jing Liu</strong>, Chin-Yew Lin, Jian Yin</div>
+    <div class="pub-highlight">Early work on training models with reinforcement learning from answer-correctness rewards for math reasoning, an idea shared by later reasoning models such as OpenAI o1 and DeepSeek-R1 &middot; Cited by OpenAI research</div>
+    </div>
+
+    <div class="pub-item">
       <div class="pub-title"><a href="https://arxiv.org/abs/2211.14876">Dense Text Retrieval based on Pretrained Language Models: A Survey</a></div>
       <span class="pub-venue venue-journal">ACM TOIS 2024</span>
       <div class="pub-authors">Wayne Xin Zhao, <strong>Jing Liu</strong>, Ruiyang Ren, Ji-Rong Wen</div>
@@ -158,43 +219,7 @@
       </div>
     </div>
 
-    <div class="pub-item">
-      <div class="pub-title"><a href="http://aclweb.org/anthology/C18-1018">Neural Math Word Problem Solver with Reinforcement Learning</a></div>
-      <span class="pub-venue venue-conf">COLING 2018</span>
-      <div class="pub-authors">Danqing Huang, <strong>Jing Liu</strong>, Chin-Yew Lin, Jian Yin</div>
-    <div class="pub-highlight">Early work on training models with reinforcement learning from answer-correctness rewards for math reasoning, an idea shared by later reasoning models such as OpenAI o1 and DeepSeek-R1 &middot; Cited by OpenAI research</div>
-    </div>
-
-    <div class="pub-item">
-      <div class="pub-title"><a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2013/02/2013-wsdm-p495-liu.pdf">What's in a Name? An Unsupervised Approach to Link Users across Communities</a></div>
-      <span class="pub-venue venue-conf">WSDM 2013</span>
-      <div class="pub-authors"><strong>Jing Liu</strong>, Fan Zhang, Xinying Song, Young-In Song, Chin-Yew Lin, Hsiao-Wuen Hon</div>
-    </div>
-
-    <div class="pub-item">
-      <div class="pub-title"><a href="http://www.aclweb.org/anthology/D18-1427">Answer-focused and Position-aware Neural Question Generation</a></div>
-      <span class="pub-venue venue-conf">EMNLP 2018</span>
-      <div class="pub-authors">Xingwu Sun, <strong>Jing Liu</strong>, Yajuan Lyu, Yanjun Ma, Shi Wang</div>
-    </div>
-
-    <div class="pub-item">
-      <div class="pub-title"><a href="https://arxiv.org/abs/2307.11019">Investigating the Factual Knowledge Boundary of Large Language Models with Retrieval Augmentation</a></div>
-      <span class="pub-venue venue-conf">COLING 2025</span>
-      <div class="pub-authors">Ruiyang Ren, Yuhao Wang, Yingqi Qu, Wayne Xin Zhao, <strong>Jing Liu</strong>, Hao Tian, Hua Wu, Ji-Rong Wen, Haifeng Wang</div>
-      <div class="pub-links"><a href="https://arxiv.org/abs/2307.11019">[arXiv]</a></div>
-    </div>
-
-    <div class="pub-item">
-      <div class="pub-title"><a href="https://www.aclweb.org/anthology/P19-1226.pdf">Enhancing Pre-trained Language Representations with Rich Knowledge for Machine Reading Comprehension</a></div>
-      <span class="pub-venue venue-conf">ACL 2019</span>
-      <div class="pub-authors">An Yang, Quan Wang, <strong>Jing Liu</strong>, Kai Liu, Yajuan Lyu, Hua Wu, Qiaoqiao She, Sujian Li</div>
-      <div class="pub-links"><a href="https://github.com/baidu/DuReader/tree/master/ACL2019-KTNET">[code]</a></div>
-    </div>
-
-    <!-- Toggle all publications -->
-    <button class="toggle-btn" onclick="document.getElementById('all-pubs').classList.toggle('show'); this.textContent = this.textContent === 'Show All Publications' ? 'Hide All Publications' : 'Show All Publications';">
-      Show All Publications
-    </button>
+    <button class="toggle-btn" type="button" aria-expanded="false" aria-controls="all-pubs" data-show="Show all {n} publications" data-hide="Hide the full list">Show all publications</button>
 
     <!-- ========== All Publications ========== -->
     <div id="all-pubs" class="older-pubs">
@@ -610,27 +635,7 @@
 </section>
 
 <!-- ========== Experience & Education ========== -->
-<section class="bg-gray" id="experience">
-  <div class="container">
-    <h2>Experience</h2>
-    <ul class="experience-list">
-      <li><strong>Distinguished Scientist</strong>, Zhongguancun Academy &amp; Zhongguancun Institute of Artificial Intelligence &mdash; Oct 2026 &ndash; present</li>
-      <li><strong>Distinguished Architect (T10)</strong>, Baidu &mdash; Dec 2017 &ndash; Oct 2026</li>
-      <li><strong>Researcher</strong>, Microsoft Research Asia &mdash; Sep 2014 &ndash; Dec 2017</li>
-      <li><strong>Intern</strong>, Microsoft Research Asia &mdash; Jul 2009 &ndash; Sep 2014</li>
-    </ul>
-
-    <h2 style="margin-top:32px;">Education</h2>
-    <ul class="education-list">
-      <li><strong>Ph.D.</strong> in Computer Science, Harbin Institute of Technology &mdash; Sep 2009 &ndash; Sep 2014</li>
-      <li><strong>M.Sc.</strong> in Computer Science, Harbin Institute of Technology &mdash; Sep 2007 &ndash; Jul 2009</li>
-      <li><strong>B.Sc.</strong> in Computer Science, Xidian University &mdash; Sep 2003 &ndash; Jul 2007</li>
-    </ul>
-  </div>
-</section>
-
-<!-- ========== Professional Activities ========== -->
-<section class="bg-white" id="activities">
+<section class="bg-gray">
   <div class="container">
     <h2 id="competitions">Competitions &amp; Leaderboards</h2>
     <ul class="activity-list">
@@ -638,7 +643,27 @@
       <li><strong>1st place, EMNLP 2019 MRQA Shared Task</strong> &mdash; D-NET ranked 1st on 10 of 12 test sets, ahead of entries from Apple, AI2, and HKUST</li>
     </ul>
 
-    <h2 style="margin-top:32px;">Professional Activities</h2>
+    <h2 id="experience">Experience</h2>
+    <ul class="experience-list">
+      <li><span class="item-main"><strong>Distinguished Scientist</strong>, Zhongguancun Academy &amp; Zhongguancun Institute of Artificial Intelligence</span><span class="item-date">Oct 2026 &ndash; present</span></li>
+      <li><span class="item-main"><strong>Distinguished Architect (T10)</strong>, Baidu</span><span class="item-date">Dec 2017 &ndash; Oct 2026</span></li>
+      <li><span class="item-main"><strong>Researcher</strong>, Microsoft Research Asia</span><span class="item-date">Sep 2014 &ndash; Dec 2017</span></li>
+      <li><span class="item-main"><strong>Intern</strong>, Microsoft Research Asia</span><span class="item-date">Jul 2009 &ndash; Sep 2014</span></li>
+    </ul>
+
+    <h2>Education</h2>
+    <ul class="education-list">
+      <li><span class="item-main"><strong>Ph.D.</strong> in Computer Science, Harbin Institute of Technology</span><span class="item-date">Sep 2009 &ndash; Sep 2014</span></li>
+      <li><span class="item-main"><strong>M.Sc.</strong> in Computer Science, Harbin Institute of Technology</span><span class="item-date">Sep 2007 &ndash; Jul 2009</span></li>
+      <li><span class="item-main"><strong>B.Sc.</strong> in Computer Science, Xidian University</span><span class="item-date">Sep 2003 &ndash; Jul 2007</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ========== Professional Activities ========== -->
+<section class="bg-white" id="activities">
+  <div class="container">
+    <h2>Professional Activities</h2>
     <ul class="activity-list">
       <li><strong>Area Chair:</strong> ACL 2021 (Question Answering), AACL 2022 (Question Answering)</li>
       <li><strong>Session Chair:</strong> AACL 2020 (Question Answering)</li>
@@ -683,9 +708,48 @@
 <!-- ========== Footer ========== -->
 <footer>
   <div class="container">
+    <div class="footer-links"><a href="mailto:legendarydan@gmail.com">legendarydan@gmail.com</a> &middot; <a href="zh.html" lang="zh-CN">中文</a></div>
     Last updated: Dec 2026
   </div>
 </footer>
+
+<script>
+(function () {
+  // "Show all publications" toggle
+  var btn = document.querySelector('.toggle-btn');
+  var list = document.getElementById('all-pubs');
+  if (btn && list) {
+    var n = list.querySelectorAll('.pub-item').length;
+    var label = function (open) {
+      return (open ? btn.dataset.hide : btn.dataset.show).replace('{n}', n);
+    };
+    btn.textContent = label(false);
+    btn.addEventListener('click', function () {
+      var open = list.classList.toggle('show');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = label(open);
+    });
+  }
+
+  // Mark the nav link of the section that is currently in view
+  var links = [].slice.call(document.querySelectorAll('nav .nav-links a[href^="#"]'));
+  if (!('IntersectionObserver' in window) || !links.length) return;
+  var pairs = [];
+  links.forEach(function (a) {
+    var target = document.getElementById(a.getAttribute('href').slice(1));
+    var section = target && target.closest('section');
+    if (section) pairs.push([section, a]);
+  });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      pairs.forEach(function (p) {
+        if (p[0] === e.target) p[1].classList.toggle('active', e.isIntersecting);
+      });
+    });
+  }, { rootMargin: '-45% 0px -54% 0px' });
+  pairs.forEach(function (p) { io.observe(p[0]); });
+})();
+</script>
 
 </body>
 </html>
