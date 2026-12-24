@@ -58,6 +58,11 @@
       "AI4AI",
       "AI for Engineering"
     ],
+    "award": [
+      "First Prize, Wu Wenjun AI Science and Technology Progress Award (2025)",
+      "First Prize, Science and Technology Progress Award, Chinese Institute of Electronics (2024)",
+      "World Internet Conference Awards for Pioneering Science and Technology (2023, 2024)"
+    ],
     "sameAs": [
       "https://scholar.google.com/citations?user=_NtB74oAAAAJ",
       "https://x.com/legendarydan"
@@ -75,6 +80,7 @@
       <a class="nav-secondary" href="#about">About</a>
       <a href="#research">Research</a>
       <a href="#publications">Papers</a>
+      <a class="nav-secondary" href="#competitions">Honors</a>
       <a class="nav-tertiary" href="#experience">Experience</a>
       <a class="nav-secondary" href="#activities">Activities</a>
       <a class="nav-secondary" href="#datasets">Datasets</a>
@@ -643,6 +649,13 @@
       <li><strong>1st place, EMNLP 2019 MRQA Shared Task</strong> &mdash; D-NET ranked 1st on 10 of 12 test sets, ahead of entries from Apple, AI2, and HKUST</li>
     </ul>
 
+    <h2 id="awards">Awards &amp; Honors</h2>
+    <ul class="award-list">
+      <li><span class="item-main"><strong>First Prize, Wu Wenjun AI Science and Technology Progress Award</strong></span><span class="item-date">2025</span></li>
+      <li><span class="item-main"><strong>First Prize, Science and Technology Progress Award</strong>, Chinese Institute of Electronics</span><span class="item-date">2024</span></li>
+      <li><span class="item-main"><strong>World Internet Conference Awards for Pioneering Science and Technology</strong></span><span class="item-date">2023, 2024</span></li>
+    </ul>
+
     <h2 id="experience">Experience</h2>
     <ul class="experience-list">
       <li><span class="item-main"><strong>Distinguished Scientist</strong>, Zhongguancun Academy &amp; Zhongguancun Institute of Artificial Intelligence</span><span class="item-date">Oct 2026 &ndash; present</span></li>
@@ -733,21 +746,27 @@
 
   // Mark the nav link of the section that is currently in view
   var links = [].slice.call(document.querySelectorAll('nav .nav-links a[href^="#"]'));
-  if (!('IntersectionObserver' in window) || !links.length) return;
+  if (!links.length) return;
   var pairs = [];
   links.forEach(function (a) {
     var target = document.getElementById(a.getAttribute('href').slice(1));
-    var section = target && target.closest('section');
-    if (section) pairs.push([section, a]);
+    if (target) pairs.push([target, a]);
   });
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      pairs.forEach(function (p) {
-        if (p[0] === e.target) p[1].classList.toggle('active', e.isIntersecting);
-      });
+  var queued = false;
+  function update() {
+    queued = false;
+    var line = window.innerHeight * 0.45, current = null;
+    pairs.forEach(function (p) {
+      if (p[0].getBoundingClientRect().top <= line) current = p[1];
     });
-  }, { rootMargin: '-45% 0px -54% 0px' });
-  pairs.forEach(function (p) { io.observe(p[0]); });
+    pairs.forEach(function (p) { p[1].classList.toggle('active', p[1] === current); });
+  }
+  function onScroll() {
+    if (!queued) { queued = true; window.requestAnimationFrame(update); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
 })();
 </script>
 

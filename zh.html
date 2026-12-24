@@ -58,6 +58,11 @@
       "AI4AI",
       "AI for Engineering"
     ],
+    "award": [
+      "吴文俊人工智能科技进步奖一等奖（2025）",
+      "中国电子学会科技进步奖一等奖（2024）",
+      "世界互联网大会领先科技奖（2023、2024）"
+    ],
     "sameAs": [
       "https://scholar.google.com/citations?user=_NtB74oAAAAJ",
       "https://x.com/legendarydan"
@@ -75,6 +80,7 @@
       <a class="nav-secondary" href="#about">简介</a>
       <a href="#research">研究方向</a>
       <a href="#publications">论文</a>
+      <a class="nav-secondary" href="#competitions">评测与获奖</a>
       <a class="nav-tertiary" href="#experience">经历</a>
       <a class="nav-secondary" href="#activities">学术服务</a>
       <a class="nav-secondary" href="#datasets">数据集</a>
@@ -643,6 +649,13 @@
       <li><strong>EMNLP 2019 MRQA 国际评测第一名</strong> &mdash; D-NET 在 12 个测试集中 10 个排名第一，超过苹果、艾伦人工智能研究院（AI2）、香港科技大学等</li>
     </ul>
 
+    <h2 id="awards">获奖</h2>
+    <ul class="award-list">
+      <li><span class="item-main"><strong>吴文俊人工智能科技进步奖一等奖</strong></span><span class="item-date">2025</span></li>
+      <li><span class="item-main"><strong>中国电子学会科技进步奖一等奖</strong></span><span class="item-date">2024</span></li>
+      <li><span class="item-main"><strong>世界互联网大会领先科技奖</strong></span><span class="item-date">2023、2024</span></li>
+    </ul>
+
     <h2 id="experience">工作经历</h2>
     <ul class="experience-list">
       <li><span class="item-main"><strong>杰出技术专家</strong>，北京中关村学院、中关村人工智能研究院</span><span class="item-date">2026.10 &ndash; 至今</span></li>
@@ -733,21 +746,27 @@
 
   // Mark the nav link of the section that is currently in view
   var links = [].slice.call(document.querySelectorAll('nav .nav-links a[href^="#"]'));
-  if (!('IntersectionObserver' in window) || !links.length) return;
+  if (!links.length) return;
   var pairs = [];
   links.forEach(function (a) {
     var target = document.getElementById(a.getAttribute('href').slice(1));
-    var section = target && target.closest('section');
-    if (section) pairs.push([section, a]);
+    if (target) pairs.push([target, a]);
   });
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      pairs.forEach(function (p) {
-        if (p[0] === e.target) p[1].classList.toggle('active', e.isIntersecting);
-      });
+  var queued = false;
+  function update() {
+    queued = false;
+    var line = window.innerHeight * 0.45, current = null;
+    pairs.forEach(function (p) {
+      if (p[0].getBoundingClientRect().top <= line) current = p[1];
     });
-  }, { rootMargin: '-45% 0px -54% 0px' });
-  pairs.forEach(function (p) { io.observe(p[0]); });
+    pairs.forEach(function (p) { p[1].classList.toggle('active', p[1] === current); });
+  }
+  function onScroll() {
+    if (!queued) { queued = true; window.requestAnimationFrame(update); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
 })();
 </script>
 

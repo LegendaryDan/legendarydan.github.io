@@ -653,8 +653,9 @@ section h2 + .pub-item {
   line-height: 1.6;
 }
 
-/* ---------- Competitions / Experience / Education / Activities ---------- */
+/* ---------- Awards / Competitions / Experience / Education / Activities ---------- */
 .activity-list li,
+.award-list li,
 .experience-list li,
 .education-list li {
   font-size: 1rem;
@@ -664,12 +665,14 @@ section h2 + .pub-item {
 }
 
 .activity-list li:first-child,
+.award-list li:first-child,
 .experience-list li:first-child,
 .education-list li:first-child {
   padding-top: 0;
 }
 
 .activity-list li:last-child,
+.award-list li:last-child,
 .experience-list li:last-child,
 .education-list li:last-child {
   border-bottom: none;
@@ -677,12 +680,14 @@ section h2 + .pub-item {
 }
 
 .activity-list strong,
+.award-list strong,
 .experience-list strong,
 .education-list strong {
   color: var(--text-primary);
   font-weight: 600;
 }
 
+.award-list li,
 .experience-list li,
 .education-list li {
   display: flex;
@@ -872,6 +877,7 @@ body.zh .hero-info h1 .name-alt {
     grid-template-columns: 1fr;
   }
 
+  .award-list li,
   .experience-list li,
   .education-list li {
     flex-direction: column;
